@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d7a73" />
+  <title>فارسيتك | تعلّم الفارسية سطح اول للعرب</title>
+  <meta name="description" content="منصة تفاعلية ممتعة وسلسة لتعلّم اللغة الفارسية للناطقين بالعربية مستوحاة بالكامل من كتاب فارسی سطح اول — 10 دروس، أبجدية، بطاقات، محادثات، ألعاب، واختبار شامل." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230d7a73'/><text x='50' y='67' font-size='54' text-anchor='middle' fill='%23fef3c7' font-family='sans-serif'>ف</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top App Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="brand-home" type="button" aria-label="العودة للرئيسية">
+        <span class="brand-mark">ف</span>
+        <div class="brand-text">
+          <strong>فارسيتك</strong>
+          <span>فارسی سطح اول</span>
+        </div>
+      </button>
+
+      <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+        <button class="nav-pill active" data-view="home">🗺️ المسار</button>
+        <button class="nav-pill" data-view="alphabet">🔤 الحروف</button>
+        <button class="nav-pill" data-view="dictionary">📖 المعجم</button>
+        <button class="nav-pill" data-view="flashcards">🃏 البطاقات</button>
+        <button class="nav-pill" data-view="exam">🏆 الامتحان</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="stat-chip xp-chip" title="نقاط الخبرة">
+          <span>✨</span>
+          <strong id="header-xp">0</strong>
+        </div>
+        <button class="icon-btn" id="toggle-pron-btn" type="button" title="إظهار / إخفاء النطق المكتوب">
+          <span id="pron-icon">أب</span>
+        </button>
+        <button class="icon-btn" id="toggle-sound-btn" type="button" title="تفعيل / كتم المؤثرات">
+          <span id="sound-icon">🔊</span>
+        </button>
+        <button class="icon-btn" id="toggle-theme-btn" type="button" title="الوضع الليلي / النهاري">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Root -->
+  <main id="app" class="app-main">
+    <div class="loading-screen">
+      <div class="loading-tile">ف</div>
+      <h2>جارٍ تجهيز منهج فارسی سطح اول…</h2>
+      <p>١٠ دروس تفاعلية + استوديو الحروف + الامتحان الشامل</p>
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="التنقل السفلي">
+    <button class="bnav-item active" data-view="home">
+      <span class="bnav-ico">🗺️</span>
+      <span>المسار</span>
+    </button>
+    <button class="bnav-item" data-view="alphabet">
+      <span class="bnav-ico">🔤</span>
+      <span>الحروف</span>
+    </button>
+    <button class="bnav-item" data-view="dictionary">
+      <span class="bnav-ico">📖</span>
+      <span>المعجم</span>
+    </button>
+    <button class="bnav-item" data-view="flashcards">
+      <span class="bnav-ico">🃏</span>
+      <span>البطاقات</span>
+    </button>
+    <button class="bnav-item" data-view="exam">
+      <span class="bnav-ico">🏆</span>
+      <span>الامتحان</span>
+    </button>
+  </nav>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- TTS Helper Modal -->
+  <div id="tts-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>🔊 تفعيل النطق الفارسي على جهازك</h3>
+        <button class="icon-btn" id="close-tts-modal" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>متصفحك الحالي لا يحتوي على صوت فارسي (fa-IR) مثبّت افتراضياً، لكن يمكنك الاستمرار بالتعلّم بسلاسة عبر <strong>النطق العربي المشكّل</strong> الظاهر أسفل كل كلمة!</p>
+        <div class="tip-box">
+          <strong>لتفعيل النطق الصوتي الفارسي في ثوانٍ:</strong>
+          <ul>
+            <li><strong>أندرويد:</strong> الإعدادات ← الإدارة العامة / إمكانية الوصول ← تحويل النص إلى كلام ← محرك Google ← تثبيت البيانات الصوتية ← اختر <strong>الفارسية (إيران)</strong>.</li>
+            <li><strong>آيفون / iOS:</strong> الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← الفارسية.</li>
+            <li><strong>ويندوز / كروم:</strong> يعمل تلقائياً في متصفح Microsoft Edge أو بعد إضافة حزمة اللغة الفارسية.</li>
+          </ul>
+        </div>
+        <button class="btn btn-primary btn-block" id="tts-modal-ok" type="button">حسناً، فهمت!</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/course-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
